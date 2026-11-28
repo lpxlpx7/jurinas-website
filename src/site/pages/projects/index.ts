@@ -6,26 +6,26 @@ import { departureArt, discordArt, quarterlyChartArt, routeArt } from "./art.ts"
 import { vatsysArt } from "./vatsys-art.ts";
 
 const vatsys = html`
-    <section class="product-feature product-vatsys reveal" id="vatsys" aria-labelledby="vatsys-title">
-      <div class="product-copy shell">
-        <p class="eyebrow" ${text("vatsysKicker")}</p>
-        <h2 id="vatsys-title" ${text("vatsysName")}</h2>
-        <p class="product-tagline" ${text("vatsysBody")}</p>
-        ${projectActions(projects.vatsysPlugins, "explorePlugins")}
-      </div>
-      ${vatsysArt}
-    </section>`;
+      <section class="product-feature product-vatsys reveal" id="vatsys" aria-labelledby="vatsys-title">
+        <div class="product-copy">
+          <p class="eyebrow" ${text("vatsysKicker")}</p>
+          <h2 id="vatsys-title" ${text("vatsysName")}</h2>
+          <p class="product-tagline" ${text("vatsysBody")}</p>
+          ${projectActions(projects.vatsysPlugins, "explorePlugins")}
+        </div>
+        ${vatsysArt}
+      </section>`;
 
 const vqaa = html`
-    <section class="product-feature product-vqaa reveal" id="vqaa" aria-labelledby="vqaa-title">
-      <div class="product-copy shell">
-        <p class="eyebrow" ${text("vqaaKicker")}</p>
-        <h2 id="vqaa-title">VATSIM Quarterly ATC Activity</h2>
-        <p class="product-tagline" ${text("vqaaBody")}</p>
-        ${projectActions(projects.vqaa)}
-      </div>
-      ${quarterlyChartArt}
-    </section>`;
+      <section class="product-feature product-vqaa reveal" id="vqaa" aria-labelledby="vqaa-title">
+        <div class="product-copy">
+          <p class="eyebrow" ${text("vqaaKicker")}</p>
+          <h2 id="vqaa-title">VATSIM Quarterly ATC Activity</h2>
+          <p class="product-tagline" ${text("vqaaBody")}</p>
+          ${projectActions(projects.vqaa)}
+        </div>
+        ${quarterlyChartArt}
+      </section>`;
 
 const departureDirector = html`
       <section class="product-feature product-atc reveal" id="zny" aria-labelledby="atc-title">
@@ -67,8 +67,10 @@ export const projectsPage = (assets: Assets): string => layout("projects", html`
       <h1 ${text("productTitle")}</h1>
       <p ${text("projectsIntro")}</p>
     </header>
-    <div class="product-stack">${vatsys}
+    <div class="product-stack">
+    <div class="product-pair">${vatsys}
 ${vqaa}
+    </div>
     <div class="product-pair">${departureDirector}
 ${routeFinder}
     </div>${bot}
