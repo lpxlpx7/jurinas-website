@@ -35,3 +35,7 @@ src/
 Page text is written once, in `src/shared/translations.ts`. Templates use `text("key")` to bake
 in the English copy and mark it for the language switch, so adding a string means adding the same
 key to both `en` and `ja` (the type check fails if Japanese is missing one).
+
+## Windows 98 edition
+
+The Windows 98 edition is a separate local TypeScript project. See the [Windows 98 guide](docs/windows-98.md) for build and preview instructions.

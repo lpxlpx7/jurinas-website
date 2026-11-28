@@ -30,8 +30,8 @@ export default css`
 .product-vqaa .product-copy h2 { color: #1d1d1f; }
 .product-vqaa .eyebrow, .product-vqaa .product-tagline { color: #6e6e73; }
 .product-vqaa .product-link { color: #6c3fd8; }
-.vqaa-art { height: 320px; color: #7c4ff0; }
-.vqaa-art svg { width: min(720px, 100%); height: 100%; overflow: visible; }
+.vqaa-art { height: 240px; color: #7c4ff0; }
+.vqaa-art svg { width: min(560px, 100%); height: 100%; overflow: visible; }
 .vqaa-bar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(.08); transition: transform 1.2s var(--ease-out); }
 .is-visible .vqaa-bar { transform: none; }
 .is-visible .vqaa-bar:nth-of-type(2) { transition-delay: .08s; }
