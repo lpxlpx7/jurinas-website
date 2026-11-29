@@ -23,7 +23,7 @@ export default css`
 .music-backdrop { object-fit: cover; filter: saturate(.86) contrast(1.04); }
 .music-vignette { background: linear-gradient(90deg, rgba(5,5,8,.88), rgba(5,5,8,.55) 45%, rgba(5,5,8,.2) 75%, rgba(5,5,8,.55)), linear-gradient(180deg, rgba(0,0,0,.3), transparent 35%, rgba(0,0,0,.65)); }
 .music-slide-inner { position: relative; z-index: 1; width: 100%; min-height: 580px; padding: 64px clamp(28px, 5vw, 64px) 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 5vw, 64px); }
-.playlist-copy h2 { margin: 0; font-size: clamp(48px, 6.4vw, 88px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
+.playlist-copy h2 { margin: 0; font-size: clamp(48px, 6.4vw, 88px); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; }
 .music-slide-yuika .playlist-copy h2 { white-space: nowrap; font-size: clamp(44px, 5.8vw, 80px); }
 .playlist-copy .eyebrow { color: #ff9f0a; }
 .playlist-copy > p:not(.eyebrow) { max-width: 460px; margin: 20px 0 28px; color: rgba(255,255,255,.72); font-size: 19px; line-height: 1.45; }
