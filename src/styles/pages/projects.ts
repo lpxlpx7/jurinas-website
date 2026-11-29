@@ -4,13 +4,13 @@ import { css } from "../../build/css.ts";
 export default css`
 .product-main { padding-bottom: 12px; }
 .product-intro { padding-block: 80px 64px; text-align: center; }
-.product-intro h1 { margin: 0; font-size: clamp(44px, 5.6vw, 72px); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; }
+.product-intro h1 { margin: 0; font-size: clamp(44px, 5.6vw, 72px); font-weight: 600; line-height: 1.06; letter-spacing: -.03em; }
 .product-intro > p:last-child { max-width: 640px; margin: 18px auto 0; color: var(--muted); font-size: 21px; line-height: 1.42; }
 .product-stack { display: grid; gap: 12px; padding-inline: 12px; }
 .product-feature { overflow: hidden; padding-top: 60px; border-radius: var(--radius-tile); background: var(--surface); text-align: center; }
 .product-copy { position: relative; z-index: 1; padding-inline: 24px; }
 .product-copy .eyebrow { margin-bottom: 10px; font-size: 17px; }
-.product-copy h2 { margin: 0; font-size: clamp(36px, 4.6vw, 56px); font-weight: 700; line-height: 1.07; letter-spacing: -.03em; }
+.product-copy h2 { margin: 0; font-size: clamp(36px, 4.6vw, 56px); font-weight: 600; line-height: 1.07; letter-spacing: -.03em; }
 .product-tagline { max-width: 660px; margin: 14px auto 22px; color: var(--muted); font-size: 21px; line-height: 1.38; }
 .product-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 26px; }
 .product-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--blue); font-size: 17px; }

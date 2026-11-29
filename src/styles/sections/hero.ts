@@ -3,7 +3,7 @@ import { css } from "../../build/css.ts";
 /** Home hero: greeting, actions and pronoun note. */
 export default css`
 .hero { min-height: min(760px, calc(100svh - 48px)); padding-block: 88px 104px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); align-items: center; gap: clamp(40px, 7vw, 100px); }
-.hero h1 { margin: 0; max-width: 680px; font-size: clamp(56px, 7.6vw, 96px); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; }
+.hero h1 { margin: 0; max-width: 680px; font-size: clamp(56px, 7.6vw, 96px); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; }
 html[lang="ja"] .hero h1 { letter-spacing: -.02em; line-height: 1.12; }
 /* Name: light lavender drifting into deep violet. */
 .hero h1 span {
