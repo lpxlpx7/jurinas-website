@@ -7,7 +7,6 @@ export const en = {
   homeTitle: "Jurina's Homepage", projectsPageTitle: "Projects | Jurina's Homepage", contactPageTitle: "Contact | Jurina's Homepage",
   heroTitle: "Hello.<br><span>I'm Jurina.</span>",
   localTime: "Your time", utcTime: "UTC",
-  reiwaEyebrow: "Reiwa", reiwaTitle: "Recent photos.", reiwaBody: "Pictures from the last few years.",
   lightboxClose: "Close image viewer", lightboxPrevious: "Previous image", lightboxNext: "Next image",
   friendName: "Someone special",
   interestsEyebrow: "Interests", interestsTitle: "What I'm into.",
@@ -43,7 +42,7 @@ export const en = {
   primaryNavLabel: "Primary navigation", languageLabel: "Language", mobileNavLabel: "Mobile navigation", footerLabel: "Footer links",
   rainbowFlagLabel: "Rainbow flag", transFlagLabel: "Transgender flag", biFlagLabel: "Bisexual flag", avatarInfoLabel: "Avatar information", avatarAlt: "Jurina's avatar",
   artworkBy: "Artwork by cy h", musicPagesLabel: "Music pages", yuikaTab: "Yuika", naotaroTab: "Naotaro Moriyama",
-  reiwaGalleryLabel: "Reiwa photo gallery", clocksLabel: "Your time and UTC", imageViewerLabel: "Image viewer", heiseiLabel: "Heisei",
+  clocksLabel: "Your time and UTC", imageViewerLabel: "Image viewer", heiseiLabel: "Heisei",
   vatsysName: "VATSYS Plugins", znyArt: "DEPARTURE DIRECTOR",
   wallLabel: "Heisei photo wall", wallHintPointer: "You can drag the photos around. Click one to see it bigger.", wallHintTouch: "Tap a photo to see it bigger.", wallTidy: "Tidy up",
 };
@@ -58,7 +57,6 @@ export const ja: Translation = {
   homeTitle: "Jurinaのホームページ", projectsPageTitle: "プロジェクト | Jurinaのホームページ", contactPageTitle: "連絡先 | Jurinaのホームページ",
   heroTitle: "こんにちは。<br><span>Jurinaです。</span>",
   localTime: "あなたの時刻", utcTime: "世界標準時",
-  reiwaEyebrow: "令和", reiwaTitle: "最近の写真。", reiwaBody: "ここ数年に撮った写真です。",
   lightboxClose: "画像を閉じる", lightboxPrevious: "前の画像", lightboxNext: "次の画像",
   friendName: "大切な人",
   interestsEyebrow: "趣味", interestsTitle: "好きなもの。",
@@ -94,7 +92,7 @@ export const ja: Translation = {
   primaryNavLabel: "メインナビゲーション", languageLabel: "言語", mobileNavLabel: "モバイルナビゲーション", footerLabel: "フッターのリンク",
   rainbowFlagLabel: "レインボーフラッグ", transFlagLabel: "トランスジェンダーの旗", biFlagLabel: "バイセクシュアルの旗", avatarInfoLabel: "アバターについて", avatarAlt: "Jurinaのアバター",
   artworkBy: "イラスト：cy h", musicPagesLabel: "音楽ページ", yuikaTab: "ユイカ", naotaroTab: "森山直太朗",
-  reiwaGalleryLabel: "令和の写真", clocksLabel: "あなたの時刻と世界標準時", imageViewerLabel: "画像ビューア", heiseiLabel: "平成",
+  clocksLabel: "あなたの時刻と世界標準時", imageViewerLabel: "画像ビューア", heiseiLabel: "平成",
   vatsysName: "VATSYSプラグイン", znyArt: "出発管制ディレクター",
   wallLabel: "平成の写真", wallHintPointer: "写真はドラッグで動かせます。クリックすると大きく表示します。", wallHintTouch: "写真をタップすると大きく表示します。", wallTidy: "片付ける",
 };

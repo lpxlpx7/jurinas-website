@@ -1,7 +1,7 @@
 import { html, label } from "../../../build/html.ts";
 import { icon } from "../../components/icon.ts";
 
-/** Photo viewer shared by the Heisei wall and the Reiwa gallery (client/features/lightbox). */
+/** Photo viewer shared by the Heisei wall (client/features/lightbox). */
 export const lightbox = (): string => html`
   <div class="gallery-lightbox" hidden aria-hidden="true">
     <div class="lightbox-backdrop"></div>
