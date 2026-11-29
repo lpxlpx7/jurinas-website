@@ -8,6 +8,8 @@ const build = () => spawnSync(process.execPath, ["src/build/build.ts", "--dev"],
 /** Dev server only: serves dist/, rebuilds it with the site's own build script when src/ changes, then reloads. */
 export default defineConfig({
   root: "dist",
+  // "mpa": missing files 404 instead of falling back to index.html.
+  appType: "mpa",
   server: { port: 5173 },
   plugins: [{
     name: "site-build",

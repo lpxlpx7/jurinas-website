@@ -8,7 +8,6 @@ import buttons from "./base/buttons.ts";
 import hero from "./sections/hero.ts";
 import interests from "./sections/interests.ts";
 import music from "./sections/music.ts";
-import reiwa from "./sections/reiwa.ts";
 import clocks from "./sections/clocks.ts";
 import lightbox from "./sections/lightbox.ts";
 import footer from "./layout/footer.ts";
@@ -29,7 +28,7 @@ export const stylesheets = {
   /** Every page. Breakpoint overrides come last so they win over the sections above them. */
   "css/style.css": [
     fonts, tokens, reset, header, mobileMenu, buttons,
-    hero, interests, music, reiwa, clocks, lightbox,
+    hero, interests, music, clocks, lightbox,
     footer, projects, vatsysArt, contact, reveal, icons, seasons,
     tablet, phone, reducedMotion,
   ],
