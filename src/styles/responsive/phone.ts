@@ -4,7 +4,6 @@ import { css } from "../../build/css.ts";
 export default css`
 @media (max-width: 734px) {
   :root { --gutter: 20px; --radius-tile: 24px; }
-  body { font-size: 16px; }
   .nav-links, .nav .language-switch { display: none; }
   .menu-button { display: grid; }
   .nav-right { gap: 4px; }

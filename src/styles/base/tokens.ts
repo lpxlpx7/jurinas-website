@@ -14,8 +14,9 @@ export default css`
   --button: #0071e3;
   --glass: rgba(251,251,253,.8);
   --glass-border: rgba(0,0,0,.08);
-  --tile-shadow: 0 2px 6px rgba(0,0,0,.03), 0 14px 36px rgba(0,0,0,.06);
-  --tile-shadow-hover: 0 4px 12px rgba(0,0,0,.05), 0 26px 56px rgba(0,0,0,.1);
+  /* Apple DESIGN.md: cards get a hairline, not a drop shadow. */
+  --tile-shadow: 0 0 0 1px rgba(0,0,0,.08);
+  --tile-shadow-hover: 0 0 0 1px rgba(0,0,0,.12);
   --name-gradient: linear-gradient(96deg, #c9b8ff 0%, #a98cf6 30%, #8257e6 64%, #5b2bbf 100%);
   --radius-tile: 28px;
   --radius-media: 18px;
@@ -37,7 +38,7 @@ export default css`
   --glass: rgba(22,22,23,.8);
   --glass-border: rgba(255,255,255,.1);
   --tile-shadow: 0 0 0 1px rgba(255,255,255,.06);
-  --tile-shadow-hover: 0 0 0 1px rgba(255,255,255,.1), 0 26px 56px rgba(0,0,0,.5);
+  --tile-shadow-hover: 0 0 0 1px rgba(255,255,255,.12);
   --name-gradient: linear-gradient(96deg, #e6dcff 0%, #c4adff 30%, #9d74f7 64%, #7444e0 100%);
 }
 `;

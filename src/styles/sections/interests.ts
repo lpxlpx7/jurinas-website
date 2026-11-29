@@ -4,7 +4,7 @@ import { css } from "../../build/css.ts";
 export default css`
 .interests { padding-block: 96px 120px; }
 .section-heading { margin-bottom: 48px; }
-.section-heading h2 { margin: 0; font-size: clamp(44px, 5.6vw, 72px); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+.section-heading h2 { margin: 0; font-size: clamp(44px, 5.6vw, 72px); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
 .card-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
 .interest-card {
   position: relative; min-height: 440px; overflow: hidden; padding: 40px;
@@ -15,7 +15,7 @@ export default css`
 .card-icon { width: 48px; height: 48px; margin-bottom: 80px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.06); color: var(--ink); }
 .card-icon .icon { width: 22px; height: 22px; }
 .card-kicker { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.interest-card h3 { margin: 0; font-size: clamp(34px, 4vw, 48px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+.interest-card h3 { margin: 0; font-size: clamp(34px, 4vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
 .interest-card > p:last-of-type, .games-copy > p:last-of-type { max-width: 520px; margin: 14px 0 0; color: var(--muted); font-size: 19px; line-height: 1.42; }
 
 .music-card { grid-column: span 7; color: #fff; background: radial-gradient(90% 80% at 100% 100%, rgba(250,45,72,.55), transparent 62%), radial-gradient(70% 60% at 0% 0%, rgba(130,87,230,.38), transparent 60%), #111113; }

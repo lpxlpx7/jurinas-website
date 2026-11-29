@@ -9,7 +9,7 @@ export default css`
   font-size: 17px; font-weight: 400; letter-spacing: -.022em; white-space: nowrap;
   transition: background-color .25s ease, color .25s ease, transform .25s var(--ease-out);
 }
-.button:active { transform: scale(.97); }
+.button:active { transform: scale(.95); }
 .button-primary { background: var(--button); color: #fff; }
 .button-primary:hover { background: var(--blue-hover); }
 .button-secondary { min-height: 44px; padding: 0; border-radius: 0; background: none; color: var(--blue); }
