@@ -1,4 +1,4 @@
-/** Full-screen viewer for the Heisei prints and Reiwa photos: click, Enter/Space, arrows, swipe. */
+/** Full-screen viewer for the Heisei prints: click, Enter/Space, arrows, swipe. */
 export const initLightbox = () => {
   const lightbox = document.querySelector<HTMLElement>(".gallery-lightbox");
   const lightboxImage = document.querySelector<HTMLImageElement>(".lightbox-image");
@@ -8,7 +8,7 @@ export const initLightbox = () => {
   let lightboxTouchStart = 0;
   let lightboxTimer: number | undefined;
 
-  const getGalleryImages = () => Array.from(document.querySelectorAll<HTMLImageElement>(".retro-gallery img, .reiwa-gallery img"));
+  const getGalleryImages = () => Array.from(document.querySelectorAll<HTMLImageElement>(".retro-gallery img"));
 
   const showGalleryImage = (index: number) => {
     const galleryImages = getGalleryImages();
@@ -35,14 +35,13 @@ export const initLightbox = () => {
     lightboxTimer = window.setTimeout(() => { lightbox.hidden = true; }, 240);
   };
 
-  // Heisei prints are <figure class="snap"> wrappers; Reiwa photos are bare images.
-  const galleryItem = (target: EventTarget | null) => (target instanceof Element ? target.closest(".snap, .reiwa-gallery img") : null);
+  const galleryItem = (target: EventTarget | null) => (target instanceof Element ? target.closest(".snap") : null);
   const galleryIndex = (item: Element) => {
-    const image = item instanceof HTMLImageElement ? item : item.querySelector("img");
+    const image = item.querySelector("img");
     return image ? getGalleryImages().indexOf(image) : -1;
   };
-  document.querySelectorAll<HTMLElement>(".retro-gallery, .reiwa-gallery").forEach((gallery) => {
-    gallery.querySelectorAll<HTMLElement>(".snap, .reiwa-gallery img").forEach((item) => {
+  document.querySelectorAll<HTMLElement>(".retro-gallery").forEach((gallery) => {
+    gallery.querySelectorAll<HTMLElement>(".snap").forEach((item) => {
       item.tabIndex = 0;
       item.setAttribute("role", "button");
     });
