@@ -3,12 +3,12 @@
  *   items  lasting decorations, each on its own canvas placed on the page (lights and a tree, a cherry branch,
  *          a wind chime). They scroll with the page, never block clicks, and are shown on every page. Visitors
  *          can drag the movable ones and hide any of them; that's remembered (see layer.ts and prefs.ts).
- *   fall   a one-off overlay (snow, leaves, petals, fireflies) that plays only on a fresh visit or a reload,
- *          not when moving between pages of the site.
+ *   fall   an overlay (snow, leaves, petals, fireflies) that plays once on a fresh visit or a reload, not when
+ *          moving between pages of the site. A `steady` fall (Christmas snow) plays on every page and keeps going.
  * With reduced motion the items are still drawn, but stay still, and nothing falls.
  * The button in the footer turns everything off, or brings back whatever was hidden or moved.
  *
- * The season follows the visitor's local date. `?season=christmas` (or winter / spring / summer / autumn / off)
+ * The season follows the visitor's local date. `?season=christmas` (or winter / spring / summer / autumn / birthday / off)
  * forces one for previewing, and always counts as a fresh visit. Under `npm run dev` the switcher in the
  * corner picks one for the whole tab instead (see dev-switcher.ts).
  */
@@ -22,8 +22,12 @@ import { createSnow } from "./snow.ts";
 import { createSpring } from "./spring.ts";
 import { createSummer } from "./summer.ts";
 import { createAutumn } from "./autumn.ts";
+import { createBirthday, isBirthday } from "./birthday.ts";
+import { cakeItem } from "./cake.ts";
+import { groundItem } from "./ground.ts";
+import { snowmanItem } from "./snowman.ts";
 
-export type Season = "christmas" | "winter" | "spring" | "summer" | "autumn";
+export type Season = "christmas" | "winter" | "spring" | "summer" | "autumn" | "birthday";
 
 /** Month (0 = January) → season. Months set to null show nothing. */
 const seasonByMonth: Array<Season | null> = [
@@ -34,8 +38,12 @@ const seasonByMonth: Array<Season | null> = [
   "christmas", // Dec: lights, tree and snow
 ];
 
-/** The season for a date. The second half of November already counts as winter. */
+/**
+ * The season for a date. The second half of November already counts as winter. Jurina's birthday (18 September,
+ * for as long as it's the 18th somewhere between New Zealand and Hawaii) beats everything else.
+ */
 const seasonOn = (date: Date): Season | null => {
+  if (isBirthday(date)) return "birthday";
   if (date.getMonth() === 10 && date.getDate() >= 16) return "winter";
   return seasonByMonth[date.getMonth()];
 };
@@ -43,10 +51,12 @@ const seasonOn = (date: Date): Season | null => {
 /** `intro` is true on a fresh visit with motion allowed: decorations then make an entrance. */
 const scenes: Record<Season, (options: { intro: boolean }) => Scene> = {
   christmas: createChristmas,
-  winter: () => ({ fall: createSnow() }),
+  winter: ({ intro }) => ({ items: [groundItem("snow", intro), snowmanItem(intro)], fall: createSnow() }),
   spring: createSpring,
   summer: createSummer,
   autumn: createAutumn,
+  // A cake in the hero instead of summer's wind chime, and an opening burst of confetti with a birthday wish.
+  birthday: ({ intro }) => ({ items: [cakeItem(intro)], fall: createBirthday() }),
 };
 
 export const seasons = Object.keys(scenes) as Season[];
@@ -109,7 +119,7 @@ export const initSeasons = () => {
     if (readPrefs().off) return;
     const scene: Scene = scenes[season]({ intro: fresh });
     if (scene.items?.length) stop.push(mountDecor(season, scene.items, !still, updateToggle));
-    if (scene.fall && fresh) stop.push(startFallLayer(scene.fall));
+    if (scene.fall && (fresh || (scene.steady && !still))) stop.push(startFallLayer(scene.fall));
   };
 
   toggle?.addEventListener("click", () => {

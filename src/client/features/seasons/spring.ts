@@ -1,4 +1,5 @@
 import { newLive, type DecorItem, type FallEffect, type Scene } from "./layer.ts";
+import { groundItem } from "./ground.ts";
 import { easeOut, headerHeight, pick, random, seeded, sprite } from "./util.ts";
 
 type Point = { x: number; y: number };
@@ -87,7 +88,7 @@ const paintBud = () => sprite(32, (ctx) => {
 });
 
 let art: { blossom: HTMLCanvasElement; bud: HTMLCanvasElement; petals: HTMLCanvasElement[] } | null = null;
-const sakuraArt = () => art ??= {
+export const sakuraArt = () => art ??= {
   blossom: paintBlossom(),
   bud: paintBud(),
   petals: ["#ffc3d2", "#ffb0c4", "#ffd6e0", "#f9a0b9"].map(paintPetal),
@@ -258,5 +259,5 @@ export const createSpring = ({ intro }: { intro: boolean }): Scene => {
     };
   };
 
-  return { items: [branch], fall: petalFall() };
+  return { items: [branch, groundItem("petals", intro)], fall: petalFall() };
 };

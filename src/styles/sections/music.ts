@@ -21,6 +21,18 @@ export default css`
 [data-theme="dark"] .music-slide { box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
 .music-backdrop, .music-vignette, .recent-backdrop { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; }
 .music-backdrop { object-fit: cover; filter: saturate(.86) contrast(1.04); }
+/* Two columns: the photo sits in the right part of the card and fades in from the left, so the record or album
+   cover on the left never hides the people in it. */
+@media (min-width: 735px) {
+  .music-slide-yuika .music-backdrop, .music-slide-naotaro .music-backdrop {
+    left: 36%; width: 64%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
+    mask-image: linear-gradient(90deg, transparent, #000 30%);
+  }
+  /* A portrait photo: she stands at the right edge, head and all, past the end of the short title. */
+  .music-slide-yuika .music-backdrop { left: 68%; width: 46%; object-position: 50% 0%; }
+  .music-slide-naotaro .music-backdrop { object-position: 45% 50%; }
+}
 .music-vignette { background: linear-gradient(90deg, rgba(5,5,8,.88), rgba(5,5,8,.55) 45%, rgba(5,5,8,.2) 75%, rgba(5,5,8,.55)), linear-gradient(180deg, rgba(0,0,0,.3), transparent 35%, rgba(0,0,0,.65)); }
 .music-slide-inner { position: relative; z-index: 1; width: 100%; min-height: 580px; padding: 64px clamp(28px, 5vw, 64px) 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 5vw, 64px); }
 .playlist-copy h2 { margin: 0; font-size: clamp(48px, 6.4vw, 88px); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; }
