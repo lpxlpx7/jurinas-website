@@ -141,8 +141,15 @@ const brightness = (bulb: Bulb, time: number) => {
   return breathe * (1 - 0.75 * dip);
 };
 
-/** Draws the string with its top fixing points at y = 0. */
-export const drawLights = (ctx: CanvasRenderingContext2D, { swags, bulbs, sag }: LightString, time: number, dark: boolean) => {
+/**
+ * Draws the string with its top fixing points at y = 0. `swing` (about -1 to 1) is a gust of wind: it pushes
+ * the low point of every swag sideways, and the bulbs, hanging from it, tip the same way a moment later.
+ */
+export const drawLights = (ctx: CanvasRenderingContext2D, { swags, bulbs, sag }: LightString, time: number, dark: boolean, swing = 0, bulbSwing = swing) => {
+  const span = swags[0] ? swags[0].x1 - swags[0].x0 : 0;
+  const push = swing * span * 0.13;
+  // A bulb's place on the curve, moved with it: the low middle shifts most, the fixing points not at all.
+  const shiftOf = (bulb: Bulb) => (push * bulb.y) / (2 * sag);
   // Twisted two-core cable: a dark line with a lighter dashed strand wound over it.
   ctx.lineCap = "round";
   for (const [color, width, dash] of [[dark ? "#1c3a27" : "#12261a", 2.4, []], [dark ? "#4b7d5c" : "#2f5a3e", 1, [3, 4]]] as const) {
@@ -152,7 +159,7 @@ export const drawLights = (ctx: CanvasRenderingContext2D, { swags, bulbs, sag }:
     for (const { x0, x1 } of swags) {
       ctx.beginPath();
       ctx.moveTo(x0, 0);
-      ctx.quadraticCurveTo((x0 + x1) / 2, sag * 2, x1, 0);
+      ctx.quadraticCurveTo((x0 + x1) / 2 + push, sag * 2, x1, 0);
       ctx.stroke();
     }
   }
@@ -165,7 +172,8 @@ export const drawLights = (ctx: CanvasRenderingContext2D, { swags, bulbs, sag }:
     const on = brightness(bulb, time);
     ctx.globalAlpha = on * (dark ? 0.85 : 0.5);
     const size = dark ? 92 : 70;
-    ctx.drawImage(sprites[bulb.color].halo, bulb.x - size / 2 + Math.sin(bulb.tilt) * 14, bulb.y + 16 - size / 2, size, size);
+    const blown = Math.sin(bulbSwing * 0.55) * 14;
+    ctx.drawImage(sprites[bulb.color].halo, bulb.x + shiftOf(bulb) - size / 2 + Math.sin(bulb.tilt) * 14 + blown, bulb.y + 16 - size / 2, size, size);
   }
   ctx.globalCompositeOperation = "source-over";
 
@@ -173,8 +181,9 @@ export const drawLights = (ctx: CanvasRenderingContext2D, { swags, bulbs, sag }:
     const on = brightness(bulb, time);
     const { glass, lit } = sprites[bulb.color];
     ctx.save();
-    ctx.translate(bulb.x, bulb.y);
-    ctx.rotate(bulb.tilt + Math.sin(time * 1.1 + bulb.phase) * 0.035);
+    ctx.translate(bulb.x + shiftOf(bulb), bulb.y);
+    // Blown one way (swing > 0 pushes right), a hanging bulb's bottom swings right too: a negative turn.
+    ctx.rotate(bulb.tilt - bulbSwing * 0.55 + Math.sin(time * 1.1 + bulb.phase) * 0.035);
     ctx.globalAlpha = 1;
     ctx.drawImage(glass, -BULB_W / 2, -2, BULB_W, BULB_H);
     ctx.globalAlpha = on;

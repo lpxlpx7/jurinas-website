@@ -1,4 +1,5 @@
 import type { FallEffect, Scene } from "./layer.ts";
+import { groundItem } from "./ground.ts";
 import { pick, random, sprite } from "./util.ts";
 
 type LeafLook = { front: HTMLCanvasElement; back: HTMLCanvasElement };
@@ -104,7 +105,7 @@ const paintLeaf = (kind: "momiji" | "ginkgo", color: string, back: boolean) => s
 });
 
 let looks: LeafLook[] | null = null;
-const leafLooks = () => looks ??= [
+export const leafLooks = () => looks ??= [
   ...MOMIJI_COLORS.map((color) => ({ front: paintLeaf("momiji", color, false), back: paintLeaf("momiji", color, true) })),
   ...MOMIJI_COLORS.slice(0, 3).map((color) => ({ front: paintLeaf("momiji", color, false), back: paintLeaf("momiji", color, true) })),
   ...GINKGO_COLORS.map((color) => ({ front: paintLeaf("ginkgo", color, false), back: paintLeaf("ginkgo", color, true) })),
@@ -168,4 +169,5 @@ const createLeafFall = (): FallEffect => {
   };
 };
 
-export const createAutumn = (): Scene => ({ fall: createLeafFall() });
+/** Leaves fall on a fresh visit, and lie on the ground at the foot of every page all season. */
+export const createAutumn = ({ intro }: { intro: boolean }): Scene => ({ items: [groundItem("leaves", intro)], fall: createLeafFall() });

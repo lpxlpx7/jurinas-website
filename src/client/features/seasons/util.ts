@@ -24,6 +24,34 @@ export const pageBox = (element: Element) => {
   return { x: rect.left + window.scrollX, y: rect.top + window.scrollY, w: rect.width, h: rect.height };
 };
 
+/**
+ * Where a standing decoration (the Christmas tree, the birthday cake) goes in the home page hero, `aspect` = w / h.
+ * Side by side: centred on the gap between the greeting and the portrait, standing near the bottom of the hero.
+ * Stacked (tablet, phone): off to the right, where the greeting ends and the portrait begins.
+ * `height` gets whether the layout is side by side and returns the height to use. Null on pages without a hero.
+ */
+export const heroSpot = (width: number, aspect: number, height: (sideBySide: boolean, heroHeight: number) => number) => {
+  const hero = document.querySelector(".hero");
+  const copy = hero?.querySelector(".hero-copy");
+  const stage = hero?.querySelector(".portrait-stage");
+  if (!hero || !copy || !stage) return null;
+  const [heroBox, copyBox, stageBox] = [pageBox(hero), pageBox(copy), pageBox(stage)];
+  const sideBySide = stageBox.x > copyBox.x + copyBox.w * 0.5;
+  const h = height(sideBySide, heroBox.h);
+  const w = h * aspect;
+  const centre = sideBySide ? (copyBox.x + copyBox.w + stageBox.x) / 2 : width * 0.74;
+  const foot = sideBySide ? heroBox.y + heroBox.h - 36 : stageBox.y + h * 0.42;
+  return { x: centre - w / 2, y: foot - h, w, h };
+};
+
+/** The hero section, full page width, from just under the header down: where hero decorations may be dragged. */
+export const heroBounds = () => {
+  const hero = document.querySelector(".hero");
+  if (!hero) return null;
+  const { y, h } = pageBox(hero);
+  return { x: 0, y: Math.max(y, headerHeight()), w: document.documentElement.clientWidth, h };
+};
+
 /** Draws once into an offscreen canvas of `size` × `size` CSS pixels (at 2× for sharpness), centred on (0, 0). */
 export const sprite = (size: number, paint: (ctx: CanvasRenderingContext2D) => void, height = size): HTMLCanvasElement => {
   const canvas = document.createElement("canvas");
