@@ -11,6 +11,28 @@ export type FallEffect = {
 
 export type Box = { x: number; y: number; w: number; h: number };
 
+/** Plays one effect, then the next on the same canvas. */
+export const inSequence = (...effects: FallEffect[]): FallEffect => {
+  let index = 0;
+  let size = { width: 0, height: 0 };
+  return {
+    resize(width, height) {
+      size = { width, height };
+      effects[index]?.resize(width, height);
+    },
+    step(dt, width, height) {
+      while (index < effects.length && !effects[index].step(dt, width, height)) {
+        index++;
+        effects[index]?.resize(size.width, size.height);
+      }
+      return index < effects.length;
+    },
+    draw(ctx, dark) {
+      effects[index]?.draw(ctx, dark);
+    },
+  };
+};
+
 /**
  * One lasting decoration (a tree, a string of lights, a branch, a wind chime) on its own canvas, placed in
  * page coordinates so it scrolls with the page. Canvases never take clicks themselves; dragging and the
@@ -31,12 +53,19 @@ export type DecorItem = {
   step?: (dt: number) => void;
   /** Draws in box coordinates: (0, 0) is the box's top-left corner. */
   draw: (ctx: CanvasRenderingContext2D, dark: boolean, box: Box) => void;
+  /** Called on a plain click or tap on the item's grip (not a drag, not a long press). */
+  onTap?: () => void;
   /** Kept up to date by the layer: where the box is on the page right now, and whether it's showing. */
   live: Box & { shown: boolean };
 };
 
 /** What a season shows: lasting decorations, a one-off fall for fresh visits, or both. */
-export type Scene = { items?: DecorItem[]; fall?: FallEffect };
+export type Scene = {
+  items?: DecorItem[];
+  fall?: FallEffect;
+  /** If true the fall plays on every page load (still not with reduced motion), not only on a fresh visit. */
+  steady?: boolean;
+};
 
 export const newLive = (): DecorItem["live"] => ({ x: 0, y: 0, w: 0, h: 0, shown: false });
 export const isDark = () => document.documentElement.dataset.theme === "dark";
@@ -258,16 +287,17 @@ export const mountDecor = (season: string, items: DecorItem[], animate: boolean,
     onChange();
   }, { signal });
 
-  let drag: { m: Mounted; fromX: number; fromY: number; startX: number; startY: number } | null = null;
+  let drag: { m: Mounted; fromX: number; fromY: number; startX: number; startY: number; travel: number } | null = null;
   const root = document.documentElement;
   const beginDrag = (m: Mounted, pageX: number, pageY: number) => {
     const moved = mine.moved[m.item.id] ?? { x: 0, y: 0 };
-    drag = { m, fromX: pageX, fromY: pageY, startX: moved.x, startY: moved.y };
+    drag = { m, fromX: pageX, fromY: pageY, startX: moved.x, startY: moved.y, travel: 0 };
     root.classList.add("season-dragging");
     offerHide(null);
   };
   const moveDrag = (pageX: number, pageY: number) => {
     if (!drag) return;
+    drag.travel = Math.max(drag.travel, Math.hypot(pageX - drag.fromX, pageY - drag.fromY));
     mine.moved[drag.m.item.id] = {
       x: drag.startX + pageX - drag.fromX,
       y: drag.m.item.drag === "free" ? drag.startY + pageY - drag.fromY : 0,
@@ -277,13 +307,13 @@ export const mountDecor = (season: string, items: DecorItem[], animate: boolean,
   };
   const endDrag = () => {
     if (!drag) return;
-    const { m } = drag;
+    const { m, travel } = drag;
     drag = null;
     root.classList.remove("season-dragging");
     // Store where it actually ended up (after keeping it on the page), not where the pointer wandered.
     if (m.base) mine.moved[m.item.id] = { x: m.item.live.x - m.base.x, y: m.item.live.y - m.base.y };
     savePrefs(prefs);
-    return m;
+    return { m, travel };
   };
 
   // Mouse and pen: press and drag. Hovering shows a grab cursor and the hide button.
@@ -303,19 +333,29 @@ export const mountDecor = (season: string, items: DecorItem[], animate: boolean,
     root.classList.toggle("season-grab", m !== undefined && m.item.drag !== "none");
     offerHide(m ?? null, event.pageX);
   }, { signal });
-  window.addEventListener("pointerup", (event) => { if (event.pointerType !== "touch") endDrag(); }, { signal });
+  window.addEventListener("pointerup", (event) => {
+    if (event.pointerType === "touch") return;
+    const ended = endDrag();
+    // Pressed and let go without really moving it: that's a click.
+    if (ended && ended.travel < 5) ended.m.item.onTap?.();
+  }, { signal });
 
   // Touch: press and hold to pick up, so ordinary scrolling over a decoration still works.
   let hold = 0;
   let touchStart: { x: number; y: number } | null = null;
+  /** The item a touch started on, while it could still be a plain tap (no hold, no movement). */
+  let tapping: Mounted | null = null;
   document.addEventListener("touchstart", (event) => {
     window.clearTimeout(hold);
+    tapping = null;
     if (event.touches.length !== 1 || overClickable(event.target)) return;
     const { pageX, pageY } = event.touches[0];
     const m = itemAt(pageX, pageY, false);
     if (!m) { if (event.target !== hideButton) offerHide(null); return; }
     touchStart = { x: pageX, y: pageY };
+    tapping = m;
     hold = window.setTimeout(() => {
+      tapping = null;
       if (m.item.drag !== "none") beginDrag(m, pageX, pageY);
       else { offerHide(m, pageX); offerTimer = window.setTimeout(() => offerHide(null), 4000); }
     }, LONG_PRESS_MS);
@@ -323,17 +363,20 @@ export const mountDecor = (season: string, items: DecorItem[], animate: boolean,
   document.addEventListener("touchmove", (event) => {
     const { pageX, pageY } = event.touches[0];
     if (drag) { event.preventDefault(); moveDrag(pageX, pageY); return; }
-    if (touchStart && Math.hypot(pageX - touchStart.x, pageY - touchStart.y) > 8) window.clearTimeout(hold);
+    if (touchStart && Math.hypot(pageX - touchStart.x, pageY - touchStart.y) > 8) { window.clearTimeout(hold); tapping = null; }
   }, { passive: false, signal });
   const endTouch = () => {
     window.clearTimeout(hold);
     touchStart = null;
-    const m = endDrag();
+    const tapped = tapping;
+    tapping = null;
+    const m = endDrag()?.m;
+    if (tapped && !m) tapped.item.onTap?.();
     // After a touch drag, offer the hide button for a few seconds.
     if (m) { offerHide(m); offerTimer = window.setTimeout(() => offerHide(null), 4000); }
   };
   document.addEventListener("touchend", endTouch, { signal });
-  document.addEventListener("touchcancel", endTouch, { signal });
+  document.addEventListener("touchcancel", () => { tapping = null; endTouch(); }, { signal });
 
   return () => {
     controller.abort();

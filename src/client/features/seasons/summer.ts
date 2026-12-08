@@ -1,10 +1,12 @@
-import { isDark, newLive, type DecorItem, type FallEffect, type Scene } from "./layer.ts";
+import { createFireworks } from "./fireworks.ts";
+import { inSequence, isDark, newLive, type DecorItem, type FallEffect, type Scene } from "./layer.ts";
 import { glowSprite, headerHeight, random } from "./util.ts";
 
 /**
  * Summer in the Japanese countryside: a glass wind chime (fūrin) with its paper strip hangs from the top of
  * the page and swings in the breeze. On a fresh visit a gust sets it swinging harder, and in the dark theme
- * fireflies (hotaru) rise and blink for a little while. Visitors can slide the chime along the top or hide it.
+ * fireflies (hotaru) rise and blink for a little while, after an opening fireworks display (hanabi taikai).
+ * Visitors can slide the chime along the top or hide it.
  */
 export const createSummer = ({ intro }: { intro: boolean }): Scene => {
   let time = 0;
@@ -154,7 +156,8 @@ export const createSummer = ({ intro }: { intro: boolean }): Scene => {
     },
   };
 
-  return { items: [chime], fall: fireflies() };
+  // A fresh visit opens with a fireworks display; then, on the dark theme, the fireflies come out.
+  return { items: [chime], fall: inSequence(createFireworks(), fireflies()) };
 };
 
 type Firefly = { x: number; y: number; heading: number; turn: number; speed: number; born: number; life: number; blink: number; rate: number };
